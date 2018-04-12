@@ -1,4 +1,4 @@
-## CFDI 3.3, Operaciones con el API WEB
+## CFDI 3.3, Operaciones con el API Web
 
 Creación de CFDI 3.3
 ```javascript
