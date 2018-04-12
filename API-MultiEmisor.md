@@ -1,4 +1,4 @@
-## CFDI 3.3, Operaciones con el API MuliEmisor
+## CFDI 3.3, Operaciones con el API MultiEmisor
 
 Creación de CFDI 3.3
 ```javascript
