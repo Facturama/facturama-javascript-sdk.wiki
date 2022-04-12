@@ -51,7 +51,7 @@
 
 >[Ejemplos]()
 
-## 4- Crear CFDI 3.3
+## 4- Crear CFDI
 
 >[Ejemplo CFDI 3.3]()
 >
