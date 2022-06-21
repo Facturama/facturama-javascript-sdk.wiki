@@ -199,7 +199,7 @@ Facturama.BranchOffice.List(function(result)
 
 
 ## CFDI3.3
-###Tipo Ingreso
+### Tipo Ingreso
 ```javascript
 
 var newCfdi = {
@@ -260,7 +260,7 @@ Facturama.Cfdi.Create(newCfdi, function(result)
 
 ```
 
-##CFDI 4.0
+## CFDI 4.0
 ### Tipo Ingreso
 
 ```javascript
@@ -291,7 +291,7 @@ var newCfdi40=
         "UnitPrice": 50.0,
         "Quantity": 2.0,
         "Subtotal": 100.0,
-		"TaxObject": "02",  	// Nuevos elementos para CFDi 4.0
+        "TaxObject": "02",  	// Nuevos elementos para CFDi 4.0
         "Taxes": [{
             "Total": 16.0,
             "Name": "IVA",
