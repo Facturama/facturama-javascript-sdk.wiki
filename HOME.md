@@ -1,4 +1,4 @@
-# Bienvenido a Facturama dotnet SDK
+# Bienvenido a Facturama JavaScript SDK
 
 
 ## 1-Registrate en Facturama.
