@@ -41,24 +41,24 @@
 
 ### Producto
 
->[Ejemplos]()
+>[Ejemplos](https://github.com/Facturama/facturama-javascript-sdk/wiki/API-Web#productos)
 
 ### Cliente
 
->[Ejemplos]()
+>[Ejemplos](https://github.com/Facturama/facturama-javascript-sdk/wiki/API-Web#clientes)
 
 ### Sucursal
 
->[Ejemplos]()
+>[Ejemplos](https://github.com/Facturama/facturama-javascript-sdk/wiki/API-Web#lugares-de-expedici%C3%B3n)
 
 ## 4- Crear CFDI
 
->[Ejemplo CFDI 3.3]()
+>[Ejemplo CFDI 3.3](https://github.com/Facturama/facturama-javascript-sdk/wiki/API-Web#tipo-ingreso)
 >
->[Ejemplo CFDI 4.0]()
+>[Ejemplo CFDI 4.0](https://github.com/Facturama/facturama-javascript-sdk/wiki/API-Web#cfdi-40)
 >
 ## 5- Descargar XML o PDF
 
->[Ejemplo]()
+>[Ejemplo](https://github.com/Facturama/facturama-javascript-sdk/wiki/API-Web#descargar-fa)
 
-[Puedes encontrar la documentación completa aquí:]()
+[Puedes encontrar la documentación completa aquí:](https://apisandbox.facturama.mx/guias)
