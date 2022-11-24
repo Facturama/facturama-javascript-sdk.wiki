@@ -4,43 +4,51 @@
 ### Crear Nuevo Cliente
 
 ```javascript
-var newClient = 
+var newClient =
 {
-    "Id":"",
-    "Rfc": "URE180429TM6",
-    "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
-    "FiscalRegime": "601",
-    "Email": "pruebas@facturama.mx",
-    "CfdiUse": "G03",
-    "TaxResidence": "65000",
-    "NumRegIdTrib": "131494-1055",
-    "TaxZipCode": "65000",
-    "Address": 
+	"Id": "",
+	"Rfc": "URE180429TM6",
+	"Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
+	"FiscalRegime": "601",
+	"Email": "test_email@test.mx",
+	"CfdiUse": "G03",
+	"TaxResidence": "65000",
+	"NumRegIdTrib": "131494-1055",
+	"TaxZipCode": "65000",
+	"Address":
 	{
-        "Street": "Calle de Pruebas",
-        "ExteriorNumber": "123",
-        "InteriorNumber": "456",
-        "Neighborhood": "COLOMBIA",
-        "ZipCode": "65000",
-        "Locality": "NUEVO LEON",
-        "Municipality": "ANAHUAC",
-        "State": "NUEVO LEON",
-        "Country": "Mex"
-    },
-    
+		"Street": "Calle de Pruebas",
+		"ExteriorNumber": "123",
+		"InteriorNumber": "456",
+		"Neighborhood": "COLOMBIA",
+		"ZipCode": "65000",
+		"Locality": "NUEVO LEON",
+		"Municipality": "ANAHUAC",
+		"State": "NUEVO LEON",
+		"Country": "Mex"
+	},
 };
 
-Facturama.Clients.Create(newClient, function(result)
-{   console.log("Creación",result); });
+Facturama.Clients.Create(newClient, function (result, textStatus, status)
+{
+    console.log("Creación =>", result);
+    console.log("Estado =>", status.status);
+}, function (error) {
+    console.log("Código de respuesta: " + error.status);
+    console.log("Mensaje: " + error.messege);
+}); 
     
 ```
 
 ### Eliminar Cliente
 
 ```javascript
-client_Id="wHSFXHxZX4Y0Qut34FCdXQ2"
-Facturama.Clients.Remove(client_Id, function(result)
-{console.log("Eliminado",result); });
+
+Facturama.Clients.Remove(client.Id, function (rresult, textStatus, status) 
+{
+    console.log("Eliminado", result);
+    console.log("Estado =>", status.status);
+});
 
 ```
 
@@ -54,10 +62,10 @@ var UpdateClient =
     "Rfc": "URE180429TM6",
     "Name": "UNIVERSIDAD ROBOTICA ESPAÑOLA",
     "FiscalRegime": "601",
-    "Email": "pruebas@facturama.mx",
+    "Email": "test_email@test.mx",
     "CfdiUse": "G03",
     "TaxResidence": "65000",
-    "NumRegIdTrib": "131494-1055",
+    "NumRegIdTrib": "9999999999",
     "TaxZipCode": "65000",
     "Address": 
 	{
@@ -76,14 +84,42 @@ var UpdateClient =
 
 
 cliente_id="GJ5YJi5rz_-uCcFbfOATDQ2";
-Facturama.Clients.Update(client.Id, UpdateClient, function(result)
-{console.log("Edición", result); });
+Facturama.Clients.Update(client_Id, client, function (result, textStatus, status)
+{
+    console.log("Edición", result);
+if (status.status == 204){alert("Datos Actualizados");}
+    console.log("Estado =>", status.status);
+},  function (error) 
+{
+    console.log("Código de respuesta: " + error.status);
+    console.log("Mensaje: " + error.messege);
+});
 
 ```
 ### Obtener todos los clientes
+
 ```javascript
-Facturama.Clients.List(function(result)
-{ console.log("todos",result);	});
+
+Facturama.Clients.List(function (result) 
+{
+    clientUpdate = result;
+    console.log("Todos", result);
+});
+
+```
+
+### Lista paginada de clientes
+
+```javascript
+
+var search= "";
+var start=0;
+var length=100;
+acturama.Clients.List2("start="+start+"&lenght="+length +"&search="+search,function (result) 
+{
+console.log(result);
+};
+
 ```
 
 ### Obtener Cliente Filtrado por RFC
@@ -138,8 +174,16 @@ var newProduct = {
   ]
 };
 
-Facturama.Products.Create(newProduct, function(result)
-{console.log("Creación",result); });
+Facturama.Products.Create(newProduct, function(result, textStatus, status)
+{ 
+    console.log("creacion",result);
+    console.log("Estado =>", status.status);
+}, function (error) 
+   {
+        console.log("Código de respuesta: " + error.status);
+        console.log("Mensaje: " + error.messege);
+   }); 
+
 ```
 
 ### Listar Productos
@@ -147,6 +191,18 @@ Facturama.Products.Create(newProduct, function(result)
 ```javascript
 Facturama.Products.List(function(result)
 { console.log("Todos",result);});
+```
+
+### Lista pagiana de Productos 
+
+```javascript
+var search= "";
+var start=0;
+var length=100;
+Facturama.Products.List2("start="+start+"&lenght="+length +"&search="+search,function (result) 
+{ 
+console.log(result);
+};
 ```
 
 ### Obtener Productos por ID
@@ -160,9 +216,14 @@ Facturama.Products.Get(product_Id, function(result)
 ### Eliminar Producto
 
 ```javascript
+
 product_Id="yogmRnclhMckG5tlFmtAlg2",
-Facturama.Products.Remove(product_Id, function(result)
-{ console.log("Eliminado",result); });
+Facturama.Products.Remove(product_Id, function(rresult, textStatus, status)
+{ 
+    console.log("Eliminado", result);
+    console.log("Estado =>", status.status);
+});
+
 ```
 
 ## Lugares de Expedición 
