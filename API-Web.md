@@ -227,7 +227,7 @@ Facturama.Products.Remove(product_Id, function(rresult, textStatus, status)
 ```
 
 ## Lugares de Expedición 
-### Crear NUeva Sucursal (Branch Office)
+### Crear Nueva Sucursal (Branch Office)
 
 ```javascript
 
@@ -246,12 +246,19 @@ var newBranch = {
         "Country": "México"
     }
 };
-Facturama.BranchOffice.Create(newBranch, function(result)
-{console.log("creacion",result); });
+Facturama.BranchOffice.Create(newBranch,function (result, textStatus, status) 
+{
+  console.log("Creación =>", result);
+  console.log("Estado =>", status.status);
+},function (error) 
+{
+  console.log("Código de respuesta: " + error.status);
+  console.log("Mensaje: " + error.messege);
+});
 
 ```
 
-### LIstar Sucursales
+### Listar Sucursales
 
 ```javascript
 Facturama.BranchOffice.List(function(result)
